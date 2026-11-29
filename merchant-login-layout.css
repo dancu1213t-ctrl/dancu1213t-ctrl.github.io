@@ -1,0 +1,38 @@
+/* Merchant sign-in only. Account and membership logic remain in the existing handlers. */
+#loginScreen.merchant-login-screen{box-sizing:border-box;background:#fafafa!important;padding:32px 20px!important;min-height:calc(100dvh - 72px)!important;gap:0!important;font-family:Arial,Helvetica,sans-serif!important}
+#loginScreen>.merchant-signin-card{box-sizing:border-box;width:100%!important;max-width:460px!important;margin:0!important;padding:32px!important;border:1px solid #e5e5e5!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 32px #00000004!important}
+#loginScreen .merchant-signin-card *{box-sizing:border-box}
+#loginScreen .merchant-signin-heading{display:block!important;text-align:left!important;margin:0 0 28px!important;padding:0!important;border:0!important;background:transparent!important}
+#loginScreen .merchant-signin-heading>img{display:block;width:42px!important;height:42px!important;object-fit:contain;border-radius:10px;margin:0 0 18px!important}
+#loginScreen .merchant-signin-heading h1{font-size:26px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.6px!important;color:#171717!important;margin:0 0 8px!important}
+#loginScreen .merchant-signin-heading p{font-size:13px!important;line-height:1.6!important;color:#777!important;margin:0!important;max-width:none!important}
+#loginScreen .merchant-login-fields{display:grid;gap:24px}
+#loginScreen .merchant-store-fields,#loginScreen .merchant-account-fields{display:grid;gap:8px;min-width:0;margin:0!important}
+#loginScreen .merchant-account-fields{padding-top:24px;border-top:1px solid #eee}
+#loginScreen .merchant-signin-card label{display:block!important;font-size:12px!important;line-height:1.5!important;font-weight:600!important;color:#444!important;margin:0!important;text-transform:none!important;letter-spacing:0!important}
+#loginScreen :is(#merchantDistrict,#merchantEmail,#loginPassword,#loginCategory){width:100%!important;height:48px!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dcdcdc!important;border-radius:10px!important;background:#fff!important;color:#222!important;font:400 14px/1.5 Arial,sans-serif!important;box-shadow:none!important;margin:0!important;outline-offset:2px}
+#loginScreen #merchantDistrict,#loginScreen #merchantEmail{margin-bottom:10px!important}
+#loginScreen :is(input,select,button,a):focus-visible{outline:2px solid #ff6a00!important;outline-offset:3px!important}
+#loginScreen input::placeholder{color:#999!important}
+#loginScreen .merchant-password-control{position:relative;min-width:0}
+#loginScreen #loginPassword{padding-right:116px!important}
+#loginScreen .merchant-password-control .merchant-auth-link{position:absolute!important;right:12px!important;top:0!important;height:48px!important;min-height:48px!important;width:auto!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#666!important;font-size:11px!important;font-weight:500!important;box-shadow:none!important}
+#loginScreen #merchantLoginMessage{font-size:12px;line-height:1.6;color:#a13c24;margin:0!important}
+#loginScreen #merchantLoginMessage:empty{display:none}
+#loginScreen .merchant-login-actions{display:grid;gap:12px}
+#loginScreen .merchant-login-actions>button{width:100%!important;min-height:48px!important;padding:12px 16px!important;margin:0!important;border:1px solid #ddd!important;border-radius:10px!important;font:600 13px/1.5 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
+#loginScreen .merchant-login-actions>.merchant-login-submit{background:#ff6a00!important;border-color:#ff6a00!important;color:#fff!important}
+#loginScreen .merchant-login-actions>.merchant-login-submit:hover{background:#eb6100!important}
+#loginScreen #merchantSendEmailCode{background:#fff!important;color:#333!important}
+#loginScreen #merchantLoginFooter{margin-top:24px;padding-top:20px;border-top:1px solid #eee;text-align:center}
+#loginScreen #merchantLoginFooter .region-merchant-link{display:inline-block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;color:#666!important;font:400 12px/1.6 Arial,sans-serif!important;text-decoration:underline;text-underline-offset:3px}
+#loginScreen #merchantStorePicker{position:relative;min-width:0;margin:0!important}
+#loginScreen #merchantStorePicker>button{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;height:48px!important;min-height:48px!important;padding:8px 12px!important;border:1px solid #dcdcdc!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;font-size:14px!important;color:#222!important}
+#loginScreen .merchant-picker-logo{width:28px!important;height:28px!important;min-width:28px!important;border-radius:7px!important;display:grid!important;place-items:center!important;background:#f8f8f8!important;border:1px solid #eee!important;font-size:11px!important}
+#loginScreen .merchant-picker-logo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:6px!important}
+#loginScreen .merchant-picker-arrow{margin-left:auto!important;font-size:16px!important;color:#777!important}
+#loginScreen #merchantCodeForm{margin:4px 0 0!important;gap:10px!important}
+#loginScreen #merchantCodeForm[hidden]{display:none!important}
+@media(max-width:600px){#loginScreen.merchant-login-screen{padding:24px 16px!important;align-items:flex-start!important;min-height:calc(100dvh - 64px)!important}#loginScreen>.merchant-signin-card{padding:24px!important;border-radius:16px!important}#loginScreen .merchant-signin-heading h1{font-size:24px!important}#loginScreen :is(#merchantDistrict,#merchantEmail,#loginPassword,#loginCategory){font-size:16px!important}#loginScreen .merchant-signin-heading{margin-bottom:24px!important}}
+
+#loginScreen input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#222!important}
