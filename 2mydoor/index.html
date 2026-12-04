@@ -114,6 +114,21 @@ header{background:var(--paper)}.brand{color:var(--green)}.brand span{background:
  .featured-stores .store-logo{width:clamp(56px,18vw,78px)}
  .store-heading{gap:11px}.store-heading .store-logo{width:55px}
 }
+
+.store-profile-header{display:grid;justify-items:start;gap:11px;margin:22px 0 4px}
+.store-profile-back{border-radius:999px;padding:6px 13px;font-size:.87rem}
+.store-profile-pill{width:fit-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:#e9f1df;padding:9px 24px 9px 9px;gap:13px;min-width:0}
+.store-profile-pill:not(:has(.store-logo)){padding-left:22px}
+.store-profile-pill .store-logo{width:54px}
+.store-profile-pill>div{min-width:0}
+.store-profile-pill h1{font-size:clamp(1.25rem,3.1vw,2rem);letter-spacing:-.045em;overflow-wrap:anywhere}
+.store-profile-pill p{margin:4px 0 0;color:var(--muted);font-size:.86rem;line-height:1.25}
+@media(max-width:480px){
+ .store-profile-header{margin-top:16px;gap:8px}
+ .store-profile-pill{gap:9px;padding:8px 16px 8px 8px}
+ .store-profile-pill .store-logo{width:44px}
+ .store-profile-pill p{font-size:.78rem}
+}
 </style></head>
 <body>
 <div class="top"><b>Delivery days</b> &nbsp; Tuesday, Thursday &amp; Saturday</div>
@@ -870,7 +885,7 @@ function searchPage(){
 }
 function shop(store){
  const [,name,description]=storeById[store];
- return '<div class="subhead">'+button('home','All stores','btn outline back')+'<div class="store-heading">'+storeLogo(store)+'<div><h1>'+name+'</h1><p>'+description+' · Orange Walk</p></div></div></div><section id="browse"><div class="heading"><div><h2>Shop this store</h2><p class="muted">Sample assortment and demo prices.</p></div></div>'+budgetPanel('shop')+'<div id="listing">'+listing(store)+'</div></section>';
+ return '<div class="store-profile-header">'+button('stores','All stores','btn outline store-profile-back')+'<div class="store-heading store-profile-pill">'+storeLogo(store)+'<div><h1>'+name+'</h1><p>'+description+' · Orange Walk</p></div></div></div><section id="browse"><div class="heading"><div><h2>Shop this store</h2><p class="muted">Sample assortment and demo prices.</p></div></div>'+budgetPanel('shop')+'<div id="listing">'+listing(store)+'</div></section>';
 }
 function cartPage(){
  const items=currentItems();
