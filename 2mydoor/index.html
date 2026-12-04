@@ -142,46 +142,66 @@ header{background:var(--paper)}.brand{color:var(--green)}.brand span{background:
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 const stores = [
- ['market','123 Supermarket','Produce & everyday groceries','123','#e3f1d8'],
- ['pantry','Sugar City Supermarket','Pantry & household','SC','#f9ead8'],
- ['bakery','A Mart Supermarket','Bakery & home essentials','AM','#fae1d6'],
- ['farm','Northern Farm & Dairy','Meat, eggs & dairy','NF','#e5edf8'],
- ['spice','Cane Road Spice Shop','Spices & seasonings','CR','#f5ebd4'],
- ['drinks','River Bend Drinks','Juices & refreshments','RB','#e2eff1'],
- ['homegoods','Everyday Home Goods','Cleaning & essentials','EH','#ece7f3']
+ ['market','123 Supermarket','Cooking staples & groceries','123','#e3f1d8'],
+ ['pantry','Sugar City Supermarket','Pantry staples & snacks','SC','#f9ead8'],
+ ['bakery','A Mart Supermarket','Cleaning & household essentials','AM','#fae1d6']
 ];
 const inventory = {
  market:[
- ['Hass Avocado','Each',250,325,'Produce'],['Vine Tomatoes','1 lb',350,0,'Produce'],['Fresh Limes','Bag of 6',300,400,'Produce'],['Ripe Plantains','Bunch of 3',375,0,'Produce'],
- ['Pineapple','Each',525,0,'Produce'],['Sweet Papaya','Each',475,0,'Produce'],['Cucumber','Each',175,0,'Produce'],['Carrots','1 lb',275,0,'Produce'],
- ['Green Cabbage','Each',350,0,'Produce'],['Yellow Onions','1 lb',225,0,'Produce'],['Watermelon','Each',1000,1200,'Produce'],['Sweet Corn','Pack of 3',425,0,'Produce'],
- ['Aceite Vegetal 1-2-3','1 L',950,0,'Pantry'],['Cerillos La Central','Box of 50',125,0,'Household']],
+  ['market12','Aceite Vegetal 1-2-3','1 L',950,0,'Pantry','🫗'],
+  ['market13','Cerillos La Central','Box of 50',125,0,'Household','🔥'],
+  ['costena-black-beans','Frijoles Negros Refritos La Costeña','440 g',395,0,'Pantry','🫘'],
+  ['costena-jalapenos','Jalapeños en Escabeche La Costeña','220 g',425,0,'Pantry','🌶️'],
+  ['costena-chipotle','Chipotles en Adobo La Costeña','105 g',375,0,'Pantry','🌶️'],
+  ['costena-tomato','Puré de Tomate La Costeña','210 g',235,0,'Pantry','🍅'],
+  ['valentina-red','Salsa Picante Valentina Etiqueta Amarilla','370 mL',475,550,'Pantry','🌶️'],
+  ['tajin-clasico','Tajín Clásico','142 g',650,0,'Pantry','🧂'],
+  ['herdez-verde','Salsa Verde Herdez','220 g',495,0,'Pantry','🫙'],
+  ['maggi-pollo','Consomé de Pollo Maggi','Pack of 8',350,0,'Pantry','🍲'],
+  ['jumex-mango','Néctar de Mango Jumex','335 mL',225,0,'Drinks','🥭'],
+  ['jarritos-tamarindo','Jarritos Tamarindo','370 mL',275,0,'Drinks','🥤'],
+  ['abuelita-chocolate','Chocolate Abuelita Tabletas','540 g',1295,0,'Pantry','🍫'],
+  ['tres-estrellas-hotcakes','Harina para Hot Cakes Tres Estrellas','800 g',795,0,'Pantry','🥞'],
+  ['dolores-tuna','Atún Dolores en Agua','140 g',375,0,'Pantry','🐟']
+ ],
  pantry:[
- ['Long Grain Rice','2 lb',425,0,'Pantry'],['Red Kidney Beans','1 lb',475,525,'Pantry'],['Coconut Milk','400 mL',385,0,'Pantry'],['Vegetable Oil','1 L',950,0,'Pantry'],
- ['All-Purpose Flour','2 lb',395,0,'Pantry'],['Spaghetti','500 g',375,0,'Pantry'],['Black Tea','20 bags',485,0,'Drinks'],['Orange Juice','1 L',625,725,'Drinks'],
- ['Sparkling Water','Can, 330 mL',225,0,'Drinks'],['Dish Soap','500 mL',625,0,'Household'],['Bath Soap','Single bar',265,0,'Household'],['Paper Towels','Single roll',350,0,'Household'],
- ['Maseca Harina de Maíz','905 g',575,650,'Pantry'],['Jabón Zote Blanco','400 g',395,0,'Household']],
+  ['pantry12','Maseca Harina de Maíz','905 g',575,650,'Pantry','🌽'],
+  ['pantry13','Jabón Zote Blanco','400 g',395,0,'Household','🧼'],
+  ['gamesa-marias','Galletas María Gamesa','170 g',325,0,'Pantry','🍪'],
+  ['gamesa-emperador','Galletas Emperador Chocolate Gamesa','91 g',250,0,'Pantry','🍪'],
+  ['gamesa-saladitas','Galletas Saladitas Gamesa','186 g',425,0,'Pantry','🍘'],
+  ['bimbo-mantecadas','Mantecadas Vainilla Bimbo','Pack of 4',475,0,'Bakery','🧁'],
+  ['marinela-gansito','Gansito Marinela','50 g',250,0,'Bakery','🍰'],
+  ['marinela-pinguinos','Pingüinos Marinela','Pack of 2',425,0,'Bakery','🧁'],
+  ['rosa-mazapan','Mazapán de la Rosa','Pack of 12',685,0,'Pantry','🥜'],
+  ['pelon-tamarindo','Pelón Pelo Rico Tamarindo','35 g',150,0,'Pantry','🍬'],
+  ['lucas-muecas','Lucas Muecas Chamoy','24 g',185,0,'Pantry','🍭'],
+  ['jumex-guayaba','Néctar de Guayaba Jumex','335 mL',225,0,'Drinks','🧃'],
+  ['jarritos-mandarina','Jarritos Mandarina','370 mL',275,0,'Drinks','🥤'],
+  ['cafe-legal','Café Legal Soluble','100 g',875,0,'Pantry','☕'],
+  ['la-lechera','Leche Condensada La Lechera','387 g',495,0,'Meat & Dairy','🥛']
+ ],
  bakery:[
- ['Coconut Bread','Loaf',625,725,'Bakery'],['Butter Croissants','Pack of 4',825,0,'Bakery'],['Fresh Baguette','Each',475,0,'Bakery'],['Flour Tortillas','Pack of 12',550,0,'Bakery'],
- ['Cinnamon Rolls','Pack of 4',850,950,'Bakery'],['Banana Muffins','Pack of 4',675,0,'Bakery'],['Oat Cookies','Pack of 6',575,0,'Bakery'],['Soft Dinner Rolls','Pack of 6',550,0,'Bakery'],
- ['Magitel Toallas Multiusos','Pack of 5',675,0,'Household'],['Fabuloso Lavanda','1 L',750,850,'Household']],
- farm:[
- ['Farm Eggs','Dozen',750,850,'Meat & Dairy'],['Whole Milk','1 L',550,0,'Meat & Dairy'],['Cheddar Cheese','250 g',895,0,'Meat & Dairy'],['Chicken Thighs','2 lb',1350,1495,'Meat & Dairy'],
- ['Ground Beef','1 lb',1050,0,'Meat & Dairy'],['Salted Butter','250 g',925,0,'Meat & Dairy'],['Plain Yogurt','500 g',695,795,'Meat & Dairy'],['Smoked Sausage','1 lb',1095,0,'Meat & Dairy']],
- spice:[['Ground Annatto','60 g',450,0,'Pantry'],['Black Pepper','50 g',525,0,'Pantry'],['Cinnamon Sticks','40 g',575,650,'Pantry'],['Garlic Powder','60 g',425,0,'Pantry']],
- drinks:[['Tamarind Juice','500 mL',375,0,'Drinks'],['Coconut Water','500 mL',450,0,'Drinks'],['Pineapple Punch','1 L',625,700,'Drinks'],['Ginger Beer','330 mL',350,0,'Drinks']],
- homegoods:[['Laundry Detergent','1 kg',1195,0,'Household'],['Kitchen Sponges','Pack of 3',495,0,'Household'],['Trash Bags','Roll of 15',675,750,'Household'],['Floor Cleaner','1 L',795,0,'Household']]
+  ['bakery8','Magitel Toallas Multiusos','Pack of 5',675,0,'Household','🧽'],
+  ['bakery9','Fabuloso Lavanda','1 L',750,850,'Household','🧴'],
+  ['zote-pink','Jabón Zote Rosa','400 g',395,0,'Household','🧼'],
+  ['foca-detergent','Detergente Foca en Polvo','1 kg',1095,0,'Household','🧺'],
+  ['roma-detergent','Detergente Roma en Polvo','1 kg',1025,0,'Household','🧺'],
+  ['pinol-original','Pinol El Original','1 L',795,0,'Household','🧴'],
+  ['cloralex-regular','Cloralex El Rendidor','950 mL',495,0,'Household','🧴'],
+  ['axion-limon','Axion Limón Lavatrastes','400 g',595,0,'Household','🧽'],
+  ['suavitel-fresca','Suavitel Fresca Primavera','850 mL',795,0,'Household','🧺'],
+  ['ariel-powder','Ariel Doble Poder en Polvo','750 g',995,0,'Household','🧺'],
+  ['pinal-original','Pinalen Original','1 L',775,0,'Household','🧴'],
+  ['regio-paper','Papel Higiénico Regio','Pack of 4',650,0,'Household','🧻'],
+  ['scotchbrite-fibra','Scotch-Brite Fibra Verde','Single pad',250,0,'Household','🧽'],
+  ['salvo-limon','Salvo Limón Lavatrastes','500 mL',625,0,'Household','🧴'],
+  ['dolores-chipotle','Atún Dolores con Chipotle','140 g',395,0,'Pantry','🐟']
+ ]
 };
-const artwork={
- market:['🥑','🍅','🍋','🍌','🍍','🥭','🥒','🥕','🥬','🧅','🍉','🌽','🫗','🔥'],
- pantry:['🍚','🫘','🥥','🫗','🌾','🍝','🍵','🧃','🥤','🧴','🧼','🧻','🌽','🧼'],
- bakery:['🍞','🥐','🥖','🫓','🥮','🧁','🍪','🥯','🧽','🧴'],
- farm:['🥚','🥛','🧀','🍗','🥩','🧈','🥣','🌭'],
- spice:['🍛','🧂','🫚','🧄'],
- drinks:['🧃','🥥','🍹','🥤'],
- homegoods:['🫧','🧽','🗑️','🧴']
-};
-const products = Object.entries(inventory).flatMap(([store, rows]) => rows.map(([name,unit,price,was,category],i) => ({id:store+i,store,name,unit,price,was,category,art:artwork[store][i]})));
+const products = Object.entries(inventory).flatMap(([store, rows]) =>
+ rows.map(([id,name,unit,price,was,category,art])=>({id,store,name,unit,price,was,category,art}))
+);
 const storeLogos = {
  market:
   "data:image/webp;base64," +
@@ -1089,9 +1109,9 @@ function listing(store){
 }
 const slides=[
  ['dark','From local stores to your door','Shop groceries around Orange Walk.','Browse stores','stores','market12','pantry12'],
- ['fresh','Fresh from the market','Fruit, vegetables and market staples.','Shop produce','market','market4','market1'],
- ['bread','Fresh from the bakery','Bread, tortillas and pastries.','Shop A Mart','bakery','bakery0','bakery8'],
- ['pantry','Stock up on staples','Rice, beans, drinks and more.','Shop Sugar City','pantry','pantry12','pantry13']
+ ['fresh','Cook with pantry favorites','Cooking oil, beans, salsas and seasonings.','Shop 123','market','market12','costena-jalapenos'],
+ ['bread','Snacks for the whole family','Shop Gamesa, Marinela, Jumex and more.','Shop Sugar City','pantry','gamesa-marias','jumex-guayaba'],
+ ['pantry','Household essentials','Stock up on Magitel, Fabuloso and Zote.','Shop A Mart','bakery','bakery8','bakery9']
 ];
 function storeLogo(id){
  const src=storeLogos[id];
