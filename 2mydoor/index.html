@@ -91,18 +91,28 @@ header{background:var(--paper)}.brand{color:var(--green)}.brand span{background:
 @media(max-width:800px){.tracking .tracking-layout{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:410px){.tracking-map-caption{grid-template-columns:minmax(0,1fr)}.tracking-map-caption .btn{justify-self:start}.tracking-basket .basket img{width:35px;height:35px}}
 
-.store-tile:has(.store-logo){grid-template-rows:112px auto}
-.store-tile:has(.store-logo) .store-cover{height:112px}
-.store-logo{width:90px;height:90px;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;border:1px solid #0001;box-shadow:0 3px 8px #243a311c;background:white}
+
+.store-tile:has(.store-logo){
+ display:flex;flex-direction:column;align-items:center;gap:9px;overflow:visible;
+ border:0;background:transparent;text-align:center;padding:5px 4px;
+}
+.store-tile:has(.store-logo) .store-cover{display:contents}
+.store-tile:has(.store-logo) .store-text{padding:0;width:100%}
+.store-tile:has(.store-logo) .store-text strong{line-height:1.25;overflow-wrap:anywhere}
+.store-logo{
+ width:clamp(62px,10vw,104px);aspect-ratio:1;flex:none;display:grid;place-items:center;
+ border-radius:50%;overflow:hidden;border:1px solid #0001;box-shadow:0 3px 8px #243a311c;
+ background:white;transition:box-shadow .15s ease;
+}
+.store-tile:hover .store-logo{box-shadow:0 0 0 3px #b5d59c,0 3px 8px #243a311c}
 .store-logo img,.store-cover .store-logo img{width:100%;height:100%;display:block;object-fit:cover;filter:none}
-.store-heading{display:flex;align-items:center;gap:16px}.store-heading .store-logo{width:72px;height:72px}
+.store-heading{display:flex;align-items:center;gap:16px}.store-heading .store-logo{width:72px}
 .picture .product-photo{border-radius:10px;background:white;filter:none}
 .banner-art .product-photo{border-radius:10px}
 @media(max-width:720px){
- .featured-stores .store-tile:has(.store-logo){grid-template-rows:78px auto}
- .featured-stores .store-tile:has(.store-logo) .store-cover{height:78px}
- .featured-stores .store-logo{width:61px;height:61px}
- .store-heading{gap:11px}.store-heading .store-logo{width:55px;height:55px}
+ .featured-stores .store-tile:has(.store-logo){gap:7px}
+ .featured-stores .store-logo{width:clamp(56px,18vw,78px)}
+ .store-heading{gap:11px}.store-heading .store-logo{width:55px}
 }
 </style></head>
 <body>
