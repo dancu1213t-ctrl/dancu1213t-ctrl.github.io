@@ -12,3 +12,8 @@ jobs:
           node-version: '22'
       - run: node --experimental-vm-modules tools/check-ui.cjs
       - run: node tools/test-release-health.cjs
+      - run: npm install --prefix ../district-onboarding/qa-deps --no-save --ignore-scripts jsdom@26.1.0
+      - name: Partner navigation and editing regressions
+        env:
+          SWIFT_JSDOM: ${{ github.workspace }}/../district-onboarding/qa-deps/node_modules/jsdom
+        run: node tools/test-partner-workspace.cjs
