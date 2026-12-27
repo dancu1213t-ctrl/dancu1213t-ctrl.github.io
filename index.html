@@ -85,7 +85,7 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
 #inventoryContainer:focus-visible{outline:2px solid #7da58a;outline-offset:4px}
 @media(max-width:600px){#inventoryContainer{max-height:480px;max-height:60dvh;padding-right:5px}}
 </style><style>#storeCoverPreview{min-height:210px;border-radius:16px;background:linear-gradient(110deg,#284f3e,#759d86);background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:end;padding:24px;color:white;margin-bottom:22px}#storeCoverPreview strong{font-size:25px}#storeCoverPreview span{font-size:12px;margin-top:6px}#bannerGradientSample{height:72px;border-radius:12px;padding:22px 16px;color:#263a30;font-size:13px;font-weight:600;margin:14px 0;border:1px solid #0000000c}@media(max-width:600px){.mt-tabs{grid-template-columns:1fr 1fr!important}.mt-tabs #refreshMerchant{grid-column:1/-1}#storeCoverPreview{min-height:170px}}</style><style>.store-contact-fields{margin:20px 0}.store-contact-fields textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #dce4de;border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical;margin-top:6px}</style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ff7900"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SwiftShop Merchant"><link rel="apple-touch-icon" sizes="192x192" href="/merchant-icon-192.png"><style>.store-tag-picker{display:flex;gap:10px;flex-wrap:wrap;border:1px solid #e1e5dd;border-radius:12px;padding:16px;margin:20px 0}.store-tag-picker legend{font-weight:700}.store-tag-picker p{flex-basis:100%;margin:0 0 6px}.store-tag-picker label,.store-auto-close{display:flex!important;align-items:center;gap:8px!important;font-size:13px;margin:0!important}.store-tag-picker label{border:1px solid #e4e7df;border-radius:8px;padding:9px 11px}.store-tag-picker input,.store-auto-close input{width:17px!important;height:17px!important;margin:0!important;accent-color:#24452e}.store-tag-picker label:has(input:checked){background:#f4f8f1;border-color:#6c8a67}#storeHoursState{font-size:13px;color:#936020}#storeCoordinates{margin-top:18px;padding-top:16px;border-top:1px solid #e4e7df}</style><style>.merchant-product-copy label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#394638}.merchant-product-copy label span{font-weight:400;color:#7e877d}.merchant-product-copy input,.merchant-product-copy textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #dfe4dc;border-radius:12px;background:#fff;font:inherit;font-size:14px;resize:vertical}.merchant-product-copy small{display:block;font-size:11px;color:#737d70;margin-top:6px}.merchant-product-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.merchant-product-tags span{padding:4px 8px;border-radius:7px;background:#e80000;color:#fff;font-size:11px;overflow-wrap:anywhere;max-width:100%}</style><link rel="stylesheet" href="release-health.css?v=20261028">
-<script defer src="release-health.js?v=partner20261226"></script>
+<script defer src="release-health.js?v=products20261227"></script>
 <link rel="stylesheet" href="support-requests.css?v=20261028">
 <script defer src="support-requests.js?v=verified20261028b"></script>
 <script defer src="private-push-test.js?v=20261028b"></script>
@@ -547,7 +547,7 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
     const saveBtn = document.getElementById("saveButton");
     const originalBtnText = saveBtn.innerText;
 
-    const id = document.getElementById("editProductId").value;
+    const savingCategory=activeCategory;const id = document.getElementById("editProductId").value;
     const name = document.getElementById("pName").value.trim();
     const price = parseFloat(document.getElementById("pPrice").value);
     const description=document.getElementById("pDescription").value.trim();
@@ -593,13 +593,14 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
       return;
     }
 
-    saveBtn.innerText = "Saving to Database...";
+    if(activeCategory!==savingCategory){saveBtn.disabled=false;saveBtn.innerText=originalBtnText;window.SwiftMerchantProductEditor?.notice('Store changed. Reopen the product before saving.');return;}
+    saveBtn.innerText = "Saving product…";
 
     if (id) {
       const { error } = await supabaseClient
         .from('products')
         .update({ name, price, subcategory, image: imageString, description, tags, catalog_details })
-        .eq('id', id);
+        .eq('id', id).eq('category',savingCategory);
 
       saveBtn.disabled = false;
       saveBtn.innerText = originalBtnText;
@@ -607,15 +608,15 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
       if (error) {
         alert("Error updating: " + error.message);
       } else {
-        alert("Item updated successfully!");
         resetForm();
+        window.SwiftMerchantProductEditor?.notice("Product updated.");
         loadCategoryInventory();
       }
     } else {
       const newId = Date.now().toString();
       const { error } = await supabaseClient
         .from('products')
-        .insert([{ id: newId, name, price, category: activeCategory, subcategory, image: imageString, active: 'yes', description, tags, catalog_details }]);
+        .insert([{ id: newId, name, price, category: savingCategory, subcategory, image: imageString, active: 'yes', description, tags, catalog_details }]);
 
       saveBtn.disabled = false;
       saveBtn.innerText = originalBtnText;
@@ -623,8 +624,8 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
       if (error) {
         alert("Error adding: " + error.message);
       } else {
-        alert("Item added to live database!");
         resetForm();
+        window.SwiftMerchantProductEditor?.notice("Product added.");
         loadCategoryInventory();
       }
     }
@@ -638,7 +639,7 @@ button,input,select{touch-action:manipulation}button{transition:background .15s 
     document.getElementById("pName").value = item.name || "";
     document.getElementById("pDescription").value=item.description||"";window.SwiftCatalogEditor?.load(item.catalog_details||{});
     document.getElementById("pTags").value=(item.tags||[]).join(", ");previewProductTags();
-    document.getElementById("pPrice").value = item.price || "";
+    document.getElementById("pPrice").value = item.price ?? "";
     
     const itemSub = item.subcategory || "Items";
     const selectElem = document.getElementById("pSubcategorySelect");
@@ -940,3 +941,5 @@ window.weeklyPlans={access:{campaigns:false,revenue:false,admin:false},async loa
 <link rel="stylesheet" href="merchant-login-layout.css?v=20261128">
 
 <link rel="stylesheet" href="partner-workspace.css?v=partner20261226"><script src="partner-workspace.js?v=partner20261226"></script>
+
+<link rel="stylesheet" href="merchant-product-editor.css?v=productlabels20261226"><script src="merchant-product-editor.js?v=productlabels20261226"></script>

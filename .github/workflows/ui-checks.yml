@@ -16,4 +16,4 @@ jobs:
       - name: Partner navigation and editing regressions
         env:
           SWIFT_JSDOM: ${{ github.workspace }}/../district-onboarding/qa-deps/node_modules/jsdom
-        run: node tools/test-partner-workspace.cjs
+        run: node tools/test-partner-workspace.cjs && node tools/test-product-editor.cjs
